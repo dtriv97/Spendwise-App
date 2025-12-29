@@ -2,15 +2,14 @@ import axios, { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'ax
 import * as SecureStore from 'expo-secure-store';
 import { store } from '@store/index';
 import { updateTokens, logout } from '@store/slices/authSlice';
-
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'http://localhost:3000';
+import { config } from '../../config';
 
 class ApiClient {
   private client: AxiosInstance;
 
   constructor() {
     this.client = axios.create({
-      baseURL: API_BASE_URL,
+      baseURL: config.apiBaseUrl,
       timeout: 30000,
       headers: {
         'Content-Type': 'application/json',
@@ -54,7 +53,7 @@ class ApiClient {
 
             // Attempt to refresh token
             const response = await axios.post(
-              `${API_BASE_URL}/auth/refresh`,
+              `${config.apiBaseUrl}/auth/refresh`,
               { refreshToken }
             );
 

@@ -1,35 +1,44 @@
+import { format } from 'date-fns';
+import currency from 'currency.js';
+import { nanoid } from 'nanoid';
+
 export const formatCurrency = (
   amount: number,
-  currency: string = 'NZD'
+  currencyCode: string = 'NZD'
 ): string => {
-  return new Intl.NumberFormat('en-NZ', {
-    style: 'currency',
-    currency,
-  }).format(amount);
+  return currency(amount, {
+    symbol: getCurrencySymbol(currencyCode),
+    decimal: '.',
+    separator: ',',
+    precision: 2,
+  }).format();
+};
+
+const getCurrencySymbol = (code: string): string => {
+  const symbols: Record<string, string> = {
+    NZD: '$',
+    USD: '$',
+    EUR: '€',
+    GBP: '£',
+    JPY: '¥',
+    AUD: 'A$',
+    CAD: 'C$',
+  };
+  return symbols[code] || code;
 };
 
 export const formatDate = (date: string | Date): string => {
   const dateObj = typeof date === 'string' ? new Date(date) : date;
-  return new Intl.DateTimeFormat('en-NZ', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  }).format(dateObj);
+  return format(dateObj, 'MMM d, yyyy');
 };
 
 export const formatDateTime = (date: string | Date): string => {
   const dateObj = typeof date === 'string' ? new Date(date) : date;
-  return new Intl.DateTimeFormat('en-NZ', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).format(dateObj);
+  return format(dateObj, 'MMM d, yyyy, HH:mm');
 };
 
 export const generateId = (): string => {
-  return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  return nanoid();
 };
 
 export const calculateBudgetProgress = (
@@ -43,4 +52,3 @@ export const calculateBudgetProgress = (
 export const isOverBudget = (spent: number, budget: number): boolean => {
   return spent > budget;
 };
-

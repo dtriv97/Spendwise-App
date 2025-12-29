@@ -69,6 +69,8 @@ cp .env.example .env
 
 4. Update `.env` with your configuration values.
 
+   **Demo Mode**: To see the app with placeholder data (useful for UI development), set `EXPO_PUBLIC_DEMO=true` in your `.env` file. When enabled, the app will show demo accounts, transactions, and budgets without requiring authentication. Set it to `false` or remove it to use the normal authentication flow.
+
 5. Start the development server:
 ```bash
 npm start

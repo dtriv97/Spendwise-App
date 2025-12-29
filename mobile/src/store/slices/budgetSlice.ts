@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { config } from '../../config';
 
 export interface Budget {
   id: string;
@@ -20,11 +21,36 @@ export interface BudgetState {
   error: string | null;
 }
 
-const initialState: BudgetState = {
-  budgets: [],
-  isLoading: false,
-  error: null,
+// Demo data for placeholder view
+const now = new Date();
+const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+
+const demoBudget: Budget = {
+  id: 'demo-budget-1',
+  name: 'Monthly Spending Budget',
+  category: 'general',
+  amount: 5000,
+  period: 'monthly',
+  startDate: startOfMonth.toISOString(),
+  endDate: endOfMonth.toISOString(),
+  currency: 'USD',
+  spent: 3500, // 70% spent to show orange gradient
+  createdAt: startOfMonth.toISOString(),
+  updatedAt: now.toISOString(),
 };
+
+const initialState: BudgetState = config.isDemoMode
+  ? {
+      budgets: [demoBudget], // Demo budget showing 70% usage
+      isLoading: false,
+      error: null,
+    }
+  : {
+      budgets: [],
+      isLoading: false,
+      error: null,
+    };
 
 const budgetSlice = createSlice({
   name: 'budgets',

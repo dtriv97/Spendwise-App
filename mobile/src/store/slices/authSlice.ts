@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { config } from '../../config';
 
 export interface User {
   id: string;
@@ -15,14 +16,30 @@ export interface AuthState {
   error: string | null;
 }
 
-const initialState: AuthState = {
-  user: null,
-  accessToken: null,
-  refreshToken: null,
-  isAuthenticated: false,
-  isLoading: false,
-  error: null,
+// Demo data for placeholder view (only used when DEMO mode is enabled)
+const demoUser: User = {
+  id: 'demo-user-1',
+  email: 'demo@spendwise.com',
+  name: 'Demo User',
 };
+
+const initialState: AuthState = config.isDemoMode
+  ? {
+      user: demoUser,
+      accessToken: 'demo-token',
+      refreshToken: 'demo-refresh-token',
+      isAuthenticated: true,
+      isLoading: false,
+      error: null,
+    }
+  : {
+      user: null,
+      accessToken: null,
+      refreshToken: null,
+      isAuthenticated: false,
+      isLoading: false,
+      error: null,
+    };
 
 const authSlice = createSlice({
   name: 'auth',

@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { config } from '../../config';
 
 export interface Transaction {
   id: string;
@@ -34,13 +35,106 @@ export interface Account {
   bankName?: string;
 }
 
-const initialState: TransactionState = {
-  transactions: [],
-  accounts: [],
-  isLoading: false,
-  lastSyncDate: null,
-  error: null,
+// Demo data for placeholder view
+const now = new Date();
+const demoAccount: Account = {
+  id: 'demo-account-1',
+  accountNumber: '****1234',
+  accountName: 'Main Checking Account',
+  accountType: 'checking',
+  balance: 5420.75,
+  currency: 'USD',
+  bankName: 'Demo Bank',
 };
+
+const demoTransactions: Transaction[] = [
+  {
+    id: 'demo-txn-1',
+    accountId: demoAccount.id,
+    amount: 1250.00,
+    currency: 'USD',
+    description: 'Salary Deposit',
+    category: 'income',
+    date: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    type: 'credit',
+    merchant: 'Employer Corp',
+    synced: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'demo-txn-2',
+    accountId: demoAccount.id,
+    amount: 89.50,
+    currency: 'USD',
+    description: 'Grocery Store',
+    category: 'food',
+    date: new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    type: 'debit',
+    merchant: 'Fresh Market',
+    synced: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'demo-txn-3',
+    accountId: demoAccount.id,
+    amount: 45.00,
+    currency: 'USD',
+    description: 'Coffee Shop',
+    category: 'food',
+    date: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    type: 'debit',
+    merchant: 'Local Café',
+    synced: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'demo-txn-4',
+    accountId: demoAccount.id,
+    amount: 250.00,
+    currency: 'USD',
+    description: 'Electricity Bill',
+    category: 'utilities',
+    date: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    type: 'debit',
+    merchant: 'Power Company',
+    synced: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'demo-txn-5',
+    accountId: demoAccount.id,
+    amount: 15.99,
+    currency: 'USD',
+    description: 'Streaming Service',
+    category: 'entertainment',
+    date: now.toISOString(),
+    type: 'debit',
+    merchant: 'StreamCo',
+    synced: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+];
+
+const initialState: TransactionState = config.isDemoMode
+  ? {
+      transactions: demoTransactions, // Demo transactions
+      accounts: [demoAccount], // Demo account
+      isLoading: false,
+      lastSyncDate: now.toISOString(),
+      error: null,
+    }
+  : {
+      transactions: [],
+      accounts: [],
+      isLoading: false,
+      lastSyncDate: null,
+      error: null,
+    };
 
 const transactionSlice = createSlice({
   name: 'transactions',
