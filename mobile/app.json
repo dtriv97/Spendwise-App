@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Spendwise",
+    "slug": "spendwise-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#6200ee"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.spendwise.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#6200ee"
+      },
+      "package": "com.spendwise.app"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Allow Spendwise to use Face ID to authenticate."
+        }
+      ]
+    ],
+    "scheme": "spendwise"
+  }
+}
+
